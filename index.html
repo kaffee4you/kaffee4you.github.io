@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaffee for you</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #f6efe7; color: #3b2a20; }
+  header { background: #4a2c1a; color: #fff; padding: 20px; text-align: center; }
+  header h1 { margin: 0 0 10px; }
+  .langs button { margin: 3px; padding: 8px 14px; border: none; border-radius: 6px; background: #d9b38c; color: #3b2a20; cursor: pointer; font-size: 15px; }
+  .langs button.active { background: #fff; font-weight: bold; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; }
+  .intro { text-align: center; font-size: 18px; margin-bottom: 25px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+  .card h3 { margin-top: 0; }
+  .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; background: #e6d5c3; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  td { padding: 5px 0; border-bottom: 1px solid #eee; }
+  td.price { text-align: end; font-weight: bold; }
+  .order { text-align: center; margin: 35px 0; }
+  .order a { display: inline-block; background: #4a2c1a; color: #fff; padding: 16px 30px; border-radius: 8px; text-decoration: none; font-size: 20px; }
+  .note { text-align: center; color: #6b5444; }
+  footer { text-align: center; padding: 20px; color: #6b5444; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Kaffee for you</h1>
+  <div class="langs" id="langs"></div>
+</header>
+
+<main>
+  <p class="intro" id="intro"></p>
+  <div class="grid" id="products"></div>
+  <div class="order"><a id="orderBtn" href="#"></a></div>
+  <p class="note" id="note"></p>
+</main>
+
+<footer id="footer"></footer>
+
+<script>
+// ============ EINSTELLUNGEN – HIER ÄNDERN ============
+
+// 1) Link zu deinem Google-Formular (später einsetzen)
+const ORDER_LINK = "HIER-DEN-LINK-ZUM-GOOGLE-FORMULAR-EINSETZEN";
+
+// 2) Preise in Tunesischen Dinar (TND)
+const PRICES = {
+  "100": 3.45,
+  "125": 4.31,
+  "250": 8.63,
+  "500": 17.25,
+  "1000": 34.5
+};
+
+// 3) Sorten (Namen und Beschreibungen später austauschen)
+const PRODUCTS = [
+  { name: "Sorte 1", bild: "", desc: { de: "Kurze Beschreibung der Sorte 1.", fr: "Courte description de la variété 1.", it: "Breve descrizione della varietà 1.", ar: "وصف قصير للنوع 1." } },
+  { name: "Sorte 2", bild: "", desc: { de: "Kurze Beschreibung der Sorte 2.", fr: "Courte description de la variété 2.", it: "Breve descrizione della varietà 2.", ar: "وصف قصير للنوع 2." } },
+  { name: "Sorte 3", bild: "", desc: { de: "Kurze Beschreibung der Sorte 3.", fr: "Courte description de la variété 3.", it: "Breve descrizione della varietà 3.", ar: "وصف قصير للنوع 3." } },
+  { name: "Sorte 4", bild: "", desc: { de: "Kurze Beschreibung der Sorte 4.", fr: "Courte description de la variété 4.", it: "Breve descrizione della varietà 4.", ar: "وصف قصير للنوع 4." } }
+];
+
+// ============ TEXTE IN DEN VIER SPRACHEN ============
+const TEXTS = {
+  de: { name: "Deutsch", intro: "Frisch geröstete Kaffeebohnen – ganz oder gemahlen. Online bestellen, im Laden abholen und bezahlen.", gram: "g", kilo: "1 kg", order: "Jetzt bestellen", note: "Bezahlung erst bei der Abholung im Laden. Gemahlen auch für Mokka (125 g).", footer: "Kaffee for you – Tunesien", cur: "TND", whole: "Ganze Bohnen oder gemahlen" },
+  fr: { name: "Français", intro: "Café en grains fraîchement torréfié – en grains ou moulu. Commandez en ligne, retirez et payez en magasin.", gram: "g", kilo: "1 kg", order: "Commander maintenant", note: "Paiement uniquement au retrait en magasin. Moulu aussi pour le moka (125 g).", footer: "Kaffee for you – Tunisie", cur: "TND", whole: "En grains ou moulu" },
+  it: { name: "Italiano", intro: "Caffè in grani tostato fresco – in grani o macinato. Ordina online, ritira e paga in negozio.", gram: "g", kilo: "1 kg", order: "Ordina ora", note: "Pagamento solo al ritiro in negozio. Macinato anche per la moka (125 g).", footer: "Kaffee for you – Tunisia", cur: "TND", whole: "In grani o macinato" },
+  ar: { name: "العربية", intro: "قهوة محمصة طازجة – حبوب كاملة أو مطحونة. اطلب عبر الإنترنت، واستلم وادفع في المحل.", gram: "غ", kilo: "1 كغ", order: "اطلب الآن", note: "الدفع عند الاستلام فقط في المحل. مطحونة أيضاً للموكا (125 غ).", footer: "Kaffee for you – تونس", cur: "دينار", whole: "حبوب كاملة أو مطحونة" }
+};
+
+// ============ AB HIER MUSS NICHTS GEÄNDERT WERDEN ============
+let current = "de";
+
+function render() {
+  const t = TEXTS[current];
+  document.documentElement.lang = current;
+  document.documentElement.dir = current === "ar" ? "rtl" : "ltr";
+  document.getElementById("intro").textContent = t.intro;
+  document.getElementById("note").textContent = t.note;
+  document.getElementById("footer").textContent = t.footer;
+  const btn = document.getElementById("orderBtn");
+  btn.textContent = t.order;
+  btn.href = ORDER_LINK;
+
+  const langs = document.getElementById("langs");
+  langs.innerHTML = "";
+  Object.keys(TEXTS).forEach(code => {
+    const b = document.createElement("button");
+    b.textContent = TEXTS[code].name;
+    if (code === current) b.className = "active";
+    b.onclick = () => { current = code; render(); };
+    langs.appendChild(b);
+  });
+
+  const grid = document.getElementById("products");
+  grid.innerHTML = "";
+  PRODUCTS.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    let rows = "";
+    Object.keys(PRICES).forEach(g => {
+      const label = g === "1000" ? t.kilo : g + " " + t.gram;
+      rows += "<tr><td>" + label + "</td><td class='price'>" + PRICES[g].toFixed(2) + " " + t.cur + "</td></tr>";
+    });
+    card.innerHTML = (p.bild ? "<img src='" + p.bild + "' alt='" + p.name + "'>" : "") +
+      "<h3>" + p.name + "</h3><p>" + p.desc[current] + "</p><p><em>" + t.whole + "</em></p><table>" + rows + "</table>";
+    grid.appendChild(card);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
