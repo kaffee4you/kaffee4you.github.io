@@ -31,6 +31,9 @@ td.p{text-align:end;font-weight:700;color:var(--brass)}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .strip img{width:100%;height:190px;object-fit:cover;border-radius:8px;display:block}
 .note{margin:30px 0 0;color:var(--mute);text-align:center}
+.fb{text-align:center;margin-top:34px}
+.fb p{font-family:Georgia,serif;font-size:22px;margin:0 0 14px}
+.btn.ghost{background:transparent;border:2px solid var(--brass);color:var(--brass)}
 .beans{height:28px;margin:34px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cg transform='translate(28 14) rotate(-25)'%3E%3Cellipse rx='11' ry='7' fill='%23c9a24b'/%3E%3Cpath d='M-9.5 0Q0-3.5 9.5 0' stroke='%231d2117' stroke-width='1.6' fill='none'/%3E%3C/g%3E%3C/svg%3E") repeat-x center;opacity:.75}
 footer{text-align:center;padding:30px 20px;color:var(--mute);font-size:14px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px;background:rgba(29,33,23,.96);border-top:1px solid var(--line);text-align:center}
@@ -55,6 +58,7 @@ footer{text-align:center;padding:30px 20px;color:var(--mute);font-size:14px}
   <div class="beans"></div>
   <div class="strip" id="strip"></div>
   <p class="note" id="note"></p>
+  <section class="fb"><p id="fbt"></p><a class="btn ghost" id="fbBtn" href="#"></a></section>
 </main>
 
 <div class="beans"></div>
@@ -65,6 +69,9 @@ footer{text-align:center;padding:30px 20px;color:var(--mute);font-size:14px}
 // ===== EINSTELLUNGEN: HIER ÄNDERN =====
 // 1) Link zum Google-Formular (später einsetzen)
 const ORDER_LINK = "https://docs.google.com/forms/d/e/1FAIpQLSeSmDepALqozXnPIFevLpIstsHlyqXVQJidSMwUXjDkcBZN8g/viewform";
+
+// 1b) Link zum Feedback-Formular
+const FEEDBACK_LINK = "https://docs.google.com/forms/d/e/1FAIpQLSe_kM2lt6fLwOPzF__eGU6hWmUg6oi72LVg6iozvbOclPb33A/viewform";
 
 // 2) Preise in Tunesischen Dinar
 const PRICES = { "100": 3.45, "125": 4.31, "250": 8.63, "500": 17.25, "1000": 34.5 };
@@ -80,10 +87,10 @@ const STRIP = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHB
 
 // ===== TEXTE IN VIER SPRACHEN =====
 const T = {
-  de: { n:"Deutsch",  h1:"Kaffee, der nach Kaffee schmeckt.", sub:"Frisch geröstet, ganz oder gemahlen. Online bestellen, im Laden abholen oder liefern lassen.", order:"Jetzt bestellen", h2:"Unsere Sorten", fresh:"Frisch geröstet.", whole:"Ganze Bohnen oder gemahlen", kilo:"1 kg", g:"g", cur:"TND", note:"Abholung im Laden oder Lieferung. Bezahlung bei der Übergabe. Gemahlen auch für Mokka (125 g).", foot:"NUVORA Coffee · Tunesien" },
-  fr: { n:"Français", h1:"Un café qui a le goût du café.", sub:"Fraîchement torréfié, en grains ou moulu. Commandez en ligne, retirez en magasin ou faites-vous livrer.", order:"Commander", h2:"Nos variétés", fresh:"Fraîchement torréfié.", whole:"En grains ou moulu", kilo:"1 kg", g:"g", cur:"TND", note:"Retrait en magasin ou livraison. Paiement à la remise. Moulu aussi pour le moka (125 g).", foot:"NUVORA Coffee · Tunisie" },
-  it: { n:"Italiano", h1:"Un caffè che sa di caffè.", sub:"Tostato fresco, in grani o macinato. Ordina online, ritira in negozio o fatti consegnare.", order:"Ordina ora", h2:"Le nostre varietà", fresh:"Tostato fresco.", whole:"In grani o macinato", kilo:"1 kg", g:"g", cur:"TND", note:"Ritiro in negozio o consegna. Pagamento alla consegna. Macinato anche per la moka (125 g).", foot:"NUVORA Coffee · Tunisia" },
-  ar: { n:"العربية",  h1:"قهوة طعمها طعم القهوة.", sub:"محمصة طازجة، حبوب كاملة أو مطحونة. اطلب عبر الإنترنت واستلم من المحل أو بالتوصيل.", order:"اطلب الآن", h2:"أصنافنا", fresh:"محمصة طازجة.", whole:"حبوب كاملة أو مطحونة", kilo:"1 كغ", g:"غ", cur:"دينار", note:"الاستلام من المحل أو التوصيل. الدفع عند التسليم. مطحونة أيضاً للموكا (125 غ).", foot:"NUVORA Coffee · تونس" }
+  de: { n:"Deutsch",  h1:"Kaffee, der nach Kaffee schmeckt.", sub:"Frisch geröstet, ganz oder gemahlen. Online bestellen, im Laden abholen oder liefern lassen.", order:"Jetzt bestellen", h2:"Unsere Sorten", fresh:"Frisch geröstet.", whole:"Ganze Bohnen oder gemahlen", kilo:"1 kg", g:"g", cur:"TND", note:"Abholung im Laden oder Lieferung. Bezahlung bei der Übergabe. Gemahlen auch für Mokka (125 g).", foot:"NUVORA Coffee · Tunesien", fbt:"Wie war deine Bestellung?", fb:"Feedback geben" },
+  fr: { n:"Français", h1:"Un café qui a le goût du café.", sub:"Fraîchement torréfié, en grains ou moulu. Commandez en ligne, retirez en magasin ou faites-vous livrer.", order:"Commander", h2:"Nos variétés", fresh:"Fraîchement torréfié.", whole:"En grains ou moulu", kilo:"1 kg", g:"g", cur:"TND", note:"Retrait en magasin ou livraison. Paiement à la remise. Moulu aussi pour le moka (125 g).", foot:"NUVORA Coffee · Tunisie", fbt:"Comment s'est passée ta commande ?", fb:"Donner un avis" },
+  it: { n:"Italiano", h1:"Un caffè che sa di caffè.", sub:"Tostato fresco, in grani o macinato. Ordina online, ritira in negozio o fatti consegnare.", order:"Ordina ora", h2:"Le nostre varietà", fresh:"Tostato fresco.", whole:"In grani o macinato", kilo:"1 kg", g:"g", cur:"TND", note:"Ritiro in negozio o consegna. Pagamento alla consegna. Macinato anche per la moka (125 g).", foot:"NUVORA Coffee · Tunisia", fbt:"Com'è andato il tuo ordine?", fb:"Lascia un feedback" },
+  ar: { n:"العربية",  h1:"قهوة طعمها طعم القهوة.", sub:"محمصة طازجة، حبوب كاملة أو مطحونة. اطلب عبر الإنترنت واستلم من المحل أو بالتوصيل.", order:"اطلب الآن", h2:"أصنافنا", fresh:"محمصة طازجة.", whole:"حبوب كاملة أو مطحونة", kilo:"1 كغ", g:"غ", cur:"دينار", note:"الاستلام من المحل أو التوصيل. الدفع عند التسليم. مطحونة أيضاً للموكا (125 غ).", foot:"NUVORA Coffee · تونس", fbt:"كيف كانت تجربتك؟", fb:"أعطنا رأيك" }
 };
 
 // ===== AB HIER NICHTS ÄNDERN =====
@@ -97,6 +104,8 @@ function render(){
   document.getElementById("h2").textContent = t.h2;
   document.getElementById("note").textContent = t.note;
   document.getElementById("footer").textContent = t.foot;
+  document.getElementById("fbt").textContent = t.fbt;
+  const fb = document.getElementById("fbBtn"); fb.textContent = t.fb; fb.href = FEEDBACK_LINK;
   ["order1","order2"].forEach(id => { const b = document.getElementById(id); b.textContent = t.order; b.href = ORDER_LINK; });
   const l = document.getElementById("langs"); l.innerHTML = "";
   Object.keys(T).forEach(c => {
