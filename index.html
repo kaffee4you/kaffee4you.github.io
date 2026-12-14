@@ -60,7 +60,7 @@ footer{text-align:center;padding:30px 20px;color:var(--mute);font-size:14px}
 <script>
 // ===== EINSTELLUNGEN: HIER ÄNDERN =====
 // 1) Link zum Google-Formular (später einsetzen)
-const ORDER_LINK = "HIER-DEN-LINK-ZUM-GOOGLE-FORMULAR-EINSETZEN";
+const ORDER_LINK = "https://docs.google.com/forms/d/e/1FAIpQLSeSmDepALqozXnPIFevLpIstsHlyqXVQJidSMwUXjDkcBZN8g/viewform";
 
 // 2) Preise in Tunesischen Dinar
 const PRICES = { "100": 3.45, "125": 4.31, "250": 8.63, "500": 17.25, "1000": 34.5 };
@@ -76,10 +76,10 @@ const STRIP = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHB
 
 // ===== TEXTE IN VIER SPRACHEN =====
 const T = {
-  de: { n:"Deutsch",  h1:"Kaffee, der nach Kaffee schmeckt.", sub:"Frisch geröstet, ganz oder gemahlen. Online bestellen, im Laden abholen.", order:"Jetzt bestellen", h2:"Unsere Sorten", fresh:"Frisch geröstet.", whole:"Ganze Bohnen oder gemahlen", kilo:"1 kg", g:"g", cur:"TND", note:"Bezahlung erst bei der Abholung im Laden. Gemahlen auch für Mokka (125 g).", foot:"NUVORA Coffee · Tunesien" },
-  fr: { n:"Français", h1:"Un café qui a le goût du café.", sub:"Fraîchement torréfié, en grains ou moulu. Commandez en ligne, retirez en magasin.", order:"Commander", h2:"Nos variétés", fresh:"Fraîchement torréfié.", whole:"En grains ou moulu", kilo:"1 kg", g:"g", cur:"TND", note:"Paiement uniquement au retrait en magasin. Moulu aussi pour le moka (125 g).", foot:"NUVORA Coffee · Tunisie" },
-  it: { n:"Italiano", h1:"Un caffè che sa di caffè.", sub:"Tostato fresco, in grani o macinato. Ordina online, ritira in negozio.", order:"Ordina ora", h2:"Le nostre varietà", fresh:"Tostato fresco.", whole:"In grani o macinato", kilo:"1 kg", g:"g", cur:"TND", note:"Pagamento solo al ritiro in negozio. Macinato anche per la moka (125 g).", foot:"NUVORA Coffee · Tunisia" },
-  ar: { n:"العربية",  h1:"قهوة طعمها طعم القهوة.", sub:"محمصة طازجة، حبوب كاملة أو مطحونة. اطلب عبر الإنترنت واستلم من المحل.", order:"اطلب الآن", h2:"أصنافنا", fresh:"محمصة طازجة.", whole:"حبوب كاملة أو مطحونة", kilo:"1 كغ", g:"غ", cur:"دينار", note:"الدفع عند الاستلام فقط في المحل. مطحونة أيضاً للموكا (125 غ).", foot:"NUVORA Coffee · تونس" }
+  de: { n:"Deutsch",  h1:"Kaffee, der nach Kaffee schmeckt.", sub:"Frisch geröstet, ganz oder gemahlen. Online bestellen, im Laden abholen oder liefern lassen.", order:"Jetzt bestellen", h2:"Unsere Sorten", fresh:"Frisch geröstet.", whole:"Ganze Bohnen oder gemahlen", kilo:"1 kg", g:"g", cur:"TND", note:"Abholung im Laden oder Lieferung. Bezahlung bei der Übergabe. Gemahlen auch für Mokka (125 g).", foot:"NUVORA Coffee · Tunesien" },
+  fr: { n:"Français", h1:"Un café qui a le goût du café.", sub:"Fraîchement torréfié, en grains ou moulu. Commandez en ligne, retirez en magasin ou faites-vous livrer.", order:"Commander", h2:"Nos variétés", fresh:"Fraîchement torréfié.", whole:"En grains ou moulu", kilo:"1 kg", g:"g", cur:"TND", note:"Retrait en magasin ou livraison. Paiement à la remise. Moulu aussi pour le moka (125 g).", foot:"NUVORA Coffee · Tunisie" },
+  it: { n:"Italiano", h1:"Un caffè che sa di caffè.", sub:"Tostato fresco, in grani o macinato. Ordina online, ritira in negozio o fatti consegnare.", order:"Ordina ora", h2:"Le nostre varietà", fresh:"Tostato fresco.", whole:"In grani o macinato", kilo:"1 kg", g:"g", cur:"TND", note:"Ritiro in negozio o consegna. Pagamento alla consegna. Macinato anche per la moka (125 g).", foot:"NUVORA Coffee · Tunisia" },
+  ar: { n:"العربية",  h1:"قهوة طعمها طعم القهوة.", sub:"محمصة طازجة، حبوب كاملة أو مطحونة. اطلب عبر الإنترنت واستلم من المحل أو بالتوصيل.", order:"اطلب الآن", h2:"أصنافنا", fresh:"محمصة طازجة.", whole:"حبوب كاملة أو مطحونة", kilo:"1 كغ", g:"غ", cur:"دينار", note:"الاستلام من المحل أو التوصيل. الدفع عند التسليم. مطحونة أيضاً للموكا (125 غ).", foot:"NUVORA Coffee · تونس" }
 };
 
 // ===== AB HIER NICHTS ÄNDERN =====
