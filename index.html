@@ -62,6 +62,32 @@ td.p{text-align:end;font-weight:700;color:var(--brass)}
 footer{text-align:center;padding:30px 20px;color:var(--mute);font-size:14px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px;background:rgba(29,33,23,.96);border-top:1px solid var(--line);text-align:center}
 .bar .btn{width:100%;max-width:420px}
+
+/* Cinematic coffee background layer: image remains fallback if video is unavailable */
+.hero{position:relative;isolation:isolate;overflow:hidden;background-position:center;background-size:cover}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,12,8,.48) 0%,rgba(18,20,13,.48) 42%,rgba(29,33,23,.96) 100%);pointer-events:none}
+.hero .top,.hero .hero-text{position:relative;z-index:1}
+.hero .hero-text{max-width:760px}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+@media (max-width:600px){.hero{min-height:72vh}.hero-shade{background:linear-gradient(180deg,rgba(10,12,8,.58),rgba(29,33,23,.95))}}
+/* NUVORA authentic media section */
+.nu-media{max-width:1180px;margin:clamp(54px,8vw,100px) auto;padding:0 22px}
+.nu-media-head{max-width:700px;margin:0 auto 30px;text-align:center}
+.nu-media-head .eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-size:.72rem;font-weight:700}
+.nu-media-head h2{margin:.45em 0;font-size:clamp(1.8rem,4vw,3rem);line-height:1.08}
+.nu-media-head p:last-child{color:var(--mute);line-height:1.7}
+.nu-media-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.nu-media-card{position:relative;margin:0;overflow:hidden;border:1px solid rgba(201,162,75,.22);border-radius:18px;background:#141610;min-height:230px;grid-column:span 2;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+.nu-media-card:nth-child(4),.nu-media-card:nth-child(5){grid-column:span 3}
+.nu-media-card video,.nu-media-card img{display:block;width:100%;height:100%;min-height:260px;max-height:390px;object-fit:cover;transition:transform .7s ease}
+.nu-media-card:hover video,.nu-media-card:hover img{transform:scale(1.035)}
+.nu-media-card figcaption{position:absolute;inset:auto 0 0;padding:48px 20px 20px;background:linear-gradient(transparent,rgba(8,9,7,.9));display:flex;flex-direction:column;gap:5px}
+.nu-media-card figcaption strong{font-size:1.08rem;color:#fff}
+.nu-media-card figcaption span{font-size:.86rem;color:#e0d8c6}
+.nu-anatomy img{object-position:center 42%;background:#fff}
+@media(max-width:760px){.nu-media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nu-media-card,.nu-media-card:nth-child(4),.nu-media-card:nth-child(5){grid-column:span 1}.nu-media-card:last-child{grid-column:1/-1}.nu-media-card video,.nu-media-card img{min-height:220px;height:250px}.nu-media-card figcaption{padding:42px 14px 14px}}
+@media(prefers-reduced-motion:reduce){.nu-media-card video{display:none}.nu-media-card:hover img{transform:none}}
 </style>
 <style id="nuvora-refinement">
 :root{--bg:#171912;--panel:#22271d;--line:#414936;--brass:#d5ad5b;--ink:#f7f1e4;--mute:#c2bba9;--cream:#e9dfc8}
@@ -119,6 +145,10 @@ footer{padding:38px 20px 110px;letter-spacing:.04em}
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <section class="hero" aria-labelledby="h1">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true">
+    <source src="assets/espresso-pour-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="top"><div class="logo">NUVORA</div><div class="langs" id="langs" role="group" aria-label="Sprache auswählen"></div></div>
   <div class="hero-text">
     <h1 id="h1"></h1>
@@ -131,6 +161,16 @@ footer{padding:38px 20px 110px;letter-spacing:.04em}
 <main id="main">
   <h2 id="h2"></h2>
   <div class="grid" id="products"></div>
+  <section class="nu-media" aria-labelledby="media-title">
+    <div class="nu-media-head"><p class="eyebrow">NUVORA MOMENTS</p><h2 id="media-title">Vom Espresso bis zum letzten Schluck.</h2><p>Ein Blick auf unsere Kaffee-Leidenschaft – direkt aus der Maschine und aus der Tasse.</p></div>
+    <div class="nu-media-grid">
+      <figure class="nu-media-card nu-video-card"><video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg"><source src="assets/espresso-closeup.mp4" type="video/mp4"></video><figcaption><strong>Der perfekte Espresso</strong><span>Frisch extrahiert · goldene Crema</span></figcaption></figure>
+      <figure class="nu-media-card nu-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="assets/coffee-beans-slow.mp4" type="video/mp4"></video><figcaption><strong>Die Bohne im Mittelpunkt</strong><span>Aroma beginnt beim Rohkaffee</span></figcaption></figure>
+      <figure class="nu-media-card nu-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="assets/espresso-machine.mp4" type="video/mp4"></video><figcaption><strong>Mit Liebe zubereitet</strong><span>Jede Tasse zählt</span></figcaption></figure>
+      <figure class="nu-media-card nu-photo-card"><img src="assets/latte-art.jpg" alt="Zwei Cappuccinos mit Latte-Art-Herzen"><figcaption><strong>Handwerk in der Tasse</strong><span>Latte Art und cremiger Genuss</span></figcaption></figure>
+      <figure class="nu-media-card nu-photo-card nu-anatomy"><img src="assets/coffee-cherry-anatomy.jpg" alt="Aufbau der Kaffeekirsche und Kaffeebohne"><figcaption><strong>Mehr als eine Bohne</strong><span>Die Kaffeekirsche – vom Fruchtfleisch bis zum Samen</span></figcaption></figure>
+    </div>
+  </section>
   <div class="beans"></div>
   <div class="strip" id="strip"></div>
   <div class="beans"></div>
