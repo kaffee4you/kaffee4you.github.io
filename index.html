@@ -138,51 +138,21 @@ section.wrap>h2{text-align:center;font:500 clamp(2rem,4vw,3rem)/1.1 var(--serif)
 
 
 <style id="nuvora-steam-style">
-/* Lightweight coffee steam: no SVG filters, no layout animation */
-#nuvora-steam-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9997;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-}
-#nuvora-steam-overlay .steam {
-  position: absolute;
-  bottom: -42vh;
-  left: var(--left);
-  width: var(--width);
-  height: 125vh;
-  opacity: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse 42% 18% at 50% 78%, rgba(255,249,237,.32), transparent 76%),
-    radial-gradient(ellipse 34% 16% at 42% 52%, rgba(244,232,211,.25), transparent 78%),
-    radial-gradient(ellipse 38% 18% at 57% 28%, rgba(255,250,240,.22), transparent 80%);
-  filter: blur(13px);
-  transform: translate3d(0,0,0);
-  will-change: transform, opacity;
-  animation: nuvoraSteam 22s ease-in-out infinite;
-  animation-delay: var(--delay);
-}
-@keyframes nuvoraSteam {
-  0% { opacity: 0; transform: translate3d(-1vw, 10vh, 0) scale(.8,.85); }
-  14% { opacity: .58; }
-  55% { opacity: .38; transform: translate3d(2vw,-45vh,0) scale(1.05,1.05); }
-  100% { opacity: 0; transform: translate3d(-1vw,-105vh,0) scale(1.12,1.1); }
-}
-/* Mobile: fewer, smaller, cheaper layers to keep scrolling responsive */
-@media (max-width: 700px) {
-  #nuvora-steam-overlay .steam {
-    width: 42vw;
-    filter: blur(9px);
-    animation-duration: 30s;
-  }
-  #nuvora-steam-overlay .steam:nth-child(n+3) { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #nuvora-steam-overlay { display: none; }
-}
+/* Natural-looking, lightweight coffee vapour */
+#nuvora-steam-overlay{position:fixed;inset:0;z-index:9997;overflow:hidden;pointer-events:none;contain:strict;}
+#nuvora-steam-overlay .steam{position:absolute;bottom:-18vh;left:var(--left);width:var(--width);height:118vh;opacity:0;border-radius:48%;
+ background:
+  radial-gradient(ellipse 18% 7% at 48% 88%,rgba(255,250,240,.42),transparent 100%),
+  radial-gradient(ellipse 22% 9% at 60% 75%,rgba(235,231,222,.32),transparent 100%),
+  radial-gradient(ellipse 16% 8% at 38% 62%,rgba(255,255,255,.36),transparent 100%),
+  radial-gradient(ellipse 24% 10% at 58% 48%,rgba(236,232,224,.29),transparent 100%),
+  radial-gradient(ellipse 17% 8% at 43% 34%,rgba(255,252,244,.34),transparent 100%),
+  radial-gradient(ellipse 22% 9% at 58% 19%,rgba(238,234,225,.25),transparent 100%);
+ filter:blur(5px);mix-blend-mode:screen;transform:translate3d(0,0,0);will-change:transform,opacity;
+ animation:nuvoraSteam 19s ease-in-out infinite;animation-delay:var(--delay);}
+@keyframes nuvoraSteam{0%{opacity:0;transform:translate3d(-2vw,8vh,0) scale(.72,.82) rotate(-5deg)}12%{opacity:.82}38%{opacity:.62;transform:translate3d(2vw,-28vh,0) scale(1.02,1.04) rotate(4deg)}68%{opacity:.48;transform:translate3d(-2vw,-66vh,0) scale(.9,1.12) rotate(-4deg)}100%{opacity:0;transform:translate3d(3vw,-112vh,0) scale(1.18,1.18) rotate(6deg)}}
+@media(max-width:700px){#nuvora-steam-overlay .steam{width:34vw;filter:blur(4px);animation-duration:23s}#nuvora-steam-overlay .steam:nth-child(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){#nuvora-steam-overlay{display:none}}
 </style>
 
 </head>
