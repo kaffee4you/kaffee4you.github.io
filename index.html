@@ -143,7 +143,10 @@ section.wrap>h2{text-align:center;font:500 clamp(2rem,4vw,3rem)/1.1 var(--serif)
    kein blur-Filter, kein mix-blend-mode, Start erst nach dem Laden. */
 #nuvora-steam-overlay{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;visibility:hidden}
 #nuvora-steam-overlay.ready{visibility:visible}
-#nuvora-steam-overlay .steam{position:absolute;bottom:-6vh;left:var(--left);width:var(--w,20vw);aspect-ratio:192/448;opacity:0;
+#nuvora-steam-overlay .roast{position:absolute;left:0;right:0;bottom:0;height:min(58vh,560px);opacity:0;transition:opacity 1.6s ease;
+ background:url(steam/roast-bg.webp) center bottom/cover no-repeat}
+#nuvora-steam-overlay.ready .roast{opacity:.9}
+#nuvora-steam-overlay .steam{position:absolute;bottom:4vh;left:var(--left);width:var(--w,20vw);aspect-ratio:192/448;opacity:0;
  background:url(steam/wisps.webp) var(--pos,0%) 0/300% 100% no-repeat;
  transform:translate3d(0,0,0);will-change:transform,opacity;backface-visibility:hidden;
  animation:nuvoraSteam var(--dur,18s) cubic-bezier(.3,.1,.5,1) infinite;animation-delay:var(--delay);animation-play-state:paused}
@@ -157,13 +160,15 @@ section.wrap>h2{text-align:center;font:500 clamp(2rem,4vw,3rem)/1.1 var(--serif)
 body>header,body>main,body>section,body>footer,body>.wrap,.hero{position:relative;z-index:1}
 body>header{z-index:20}
 @media(max-width:700px){#nuvora-steam-overlay .steam{--w:44vw}#nuvora-steam-overlay .steam:nth-child(n+4){display:none}}
-@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){#nuvora-steam-overlay{display:none}}
+@media(prefers-reduced-motion:reduce){#nuvora-steam-overlay .steam{display:none}}
+@media(prefers-reduced-data:reduce){#nuvora-steam-overlay{display:none}}
 </style>
 
 </head>
 <body dir="ltr">
 
 <div id="nuvora-steam-overlay" aria-hidden="true">
+  <div class="roast"></div>
   <i class="steam" style="--left:4%;--w:22vw;--pos:0%;--dur:19s;--delay:-3s"></i>
   <i class="steam" style="--left:30%;--w:20vw;--pos:50%;--dur:23s;--delay:-14s"></i>
   <i class="steam" style="--left:56%;--w:24vw;--pos:100%;--dur:21s;--delay:-8s"></i>
