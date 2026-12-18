@@ -141,7 +141,7 @@ section.wrap>h2{text-align:center;font:500 clamp(2rem,4vw,3rem)/1.1 var(--serif)
 /* Röstkaffee-Dampf: feine, aufsteigende Rauchfäden.
    Performance: 1 kleine Textur (21 KB), nur transform/opacity animiert,
    kein blur-Filter, kein mix-blend-mode, Start erst nach dem Laden. */
-#nuvora-steam-overlay{position:fixed;inset:0;z-index:9997;overflow:hidden;pointer-events:none;contain:strict;visibility:hidden}
+#nuvora-steam-overlay{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;visibility:hidden}
 #nuvora-steam-overlay.ready{visibility:visible}
 #nuvora-steam-overlay .steam{position:absolute;bottom:-6vh;left:var(--left);width:var(--w,20vw);aspect-ratio:192/448;opacity:0;
  background:url(steam/wisps.webp) var(--pos,0%) 0/300% 100% no-repeat;
@@ -150,10 +150,12 @@ section.wrap>h2{text-align:center;font:500 clamp(2rem,4vw,3rem)/1.1 var(--serif)
 #nuvora-steam-overlay.ready:not(.paused) .steam{animation-play-state:running}
 @keyframes nuvoraSteam{
  0%{opacity:0;transform:translate3d(0,6vh,0) scale(.7,.8) rotate(-2deg)}
- 14%{opacity:.5}
- 45%{opacity:.4;transform:translate3d(2.5vw,-38vh,0) scale(1,1.05) rotate(2deg)}
- 75%{opacity:.2;transform:translate3d(-2vw,-78vh,0) scale(1.2,1.2) rotate(-3deg)}
+ 14%{opacity:.85}
+ 45%{opacity:.7;transform:translate3d(2.5vw,-38vh,0) scale(1,1.05) rotate(2deg)}
+ 75%{opacity:.4;transform:translate3d(-2vw,-78vh,0) scale(1.2,1.2) rotate(-3deg)}
  100%{opacity:0;transform:translate3d(2vw,-112vh,0) scale(1.4,1.35) rotate(3deg)}}
+body>header,body>main,body>section,body>footer,body>.wrap,.hero{position:relative;z-index:1}
+body>header{z-index:20}
 @media(max-width:700px){#nuvora-steam-overlay .steam{--w:44vw}#nuvora-steam-overlay .steam:nth-child(n+4){display:none}}
 @media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){#nuvora-steam-overlay{display:none}}
 </style>
